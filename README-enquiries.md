@@ -1,0 +1,3 @@
+# Agency enquiry capture
+
+Website POSTs to `/api/enquiry`, validates submissions and stores each lead in the private Cloudflare KV namespace `mohitparmar-agency-leads` with a 180-day TTL. Review values in Workers & Pages → KV → namespace above. Key prefix `lead:`. No automated email notifications are configured. The API only allows same-origin POST, rejects invalid or oversized fields, rate limits requests and has a bot honeypot. Keep personal enquiry content out of logs, Git and analytics. Deploy using existing Wrangler config; only the Worker and explicitly intended public assets should be served. The homepage canonical and sitemap use the apex domain.

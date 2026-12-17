@@ -1,7 +1,33 @@
 {
   "name": "mohitparmar-agency",
+  "main": "worker.mjs",
   "compatibility_date": "2026-01-24",
   "assets": {
-    "directory": "."
+    "directory": ".",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none"
+  },
+  "kv_namespaces": [
+    {
+      "binding": "AGENCY_LEADS",
+      "id": "a1fa1c92e36441868d40f9cac9cdc59f"
+    }
+  ],
+  "ratelimits": [
+    {
+      "name": "LEAD_LIMIT",
+      "namespace_id": "1017",
+      "simple": {
+        "limit": 5,
+        "period": 60
+      }
+    }
+  ],
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
   }
 }
